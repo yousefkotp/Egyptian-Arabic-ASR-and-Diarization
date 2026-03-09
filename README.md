@@ -1,12 +1,81 @@
-# ASR For Egyptian Dialect
+# TATA: Egyptian Arabic ASR and Diarization
 
 <img src = "https://github.com/user-attachments/assets/50eddbb2-b99b-4eb9-8c15-463138ad1913" width="100%">
 
+<p align="center">
+  <a href="https://huggingface.co/yousefkotp/TATA-egyptian-arabic-asr-diarization">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-TATA-yellow" alt="HuggingFace Model">
+  </a>
+</p>
+
 This repository is the submission from the Speech Squad team for the MTC-AIC 2 challenge. It contains the code for our experiments in training an Automatic Speech Recognition (ASR) model for the Egyptian dialect. We propose a novel four-stage training pipeline that enabled our model to achieve a Mean Levenshtein Distance score of `9.588644` on the test set which could be viewed as character error rate. Our model utilizes the FastConformer architecture with 32 million parameter to train and incorporates both Connectionist Temporal Classification (CTC) and Recurrent Neural Network Transducer (RNN-T). The four stages of our pipeline include pretraining on a synthetic dataset generated using GPT-4o and OpenAI's Text-to-Speech (TTS) which we publicly release, followed by training on the real dataset with CTC, further training with RNN-T, and finally fine-tuning on adaptation data. This comprehensive approach allowed us to maximize the model's performance and adaptability to the Egyptian Arabic dialect.
 
-- **Note:** This README file is covering the work done for ASR task. For the work done in Diarization please refer to [Diarization Docs](https://github.com/AbdelrhmanElnenaey/ASR_for_egyptian_dialect/blob/main/Documentation/Diarization_README.md) README file. 
+## Quick Start
 
-- **Note:** To run the diarization along with the transcriptions (reproduce the results) please refer to [Inference_README](https://github.com/AbdelrhmanElnenaey/ASR_for_egyptian_dialect/blob/main/inference/README.md) and [Inference](https://github.com/AbdelrhmanElnenaey/ASR_for_egyptian_dialect/tree/main/inference) section.
+### 1. System Dependencies
+
+<details>
+<summary><b>Linux (Debian/Ubuntu)</b></summary>
+
+```bash
+sudo apt-get install -y sox libsndfile1 ffmpeg
+```
+</details>
+
+<details>
+<summary><b>macOS</b></summary>
+
+```bash
+brew install sox libsndfile ffmpeg
+```
+</details>
+
+<details>
+<summary><b>Windows</b></summary>
+
+Install the following manually and ensure they are on your `PATH`:
+- [SoX](http://sox.sourceforge.net/)
+- [FFmpeg](https://ffmpeg.org/)
+</details>
+
+### 2. Create Environment
+
+<details>
+<summary><b>Option A: Conda (recommended)</b></summary>
+
+```bash
+conda create -n tata python=3.10 -y
+conda activate tata
+pip install git+https://huggingface.co/yousefkotp/TATA-egyptian-arabic-asr-diarization
+```
+</details>
+
+<details>
+<summary><b>Option B: venv</b></summary>
+
+```bash
+python3.10 -m venv tata-env
+source tata-env/bin/activate        # Linux/macOS
+# tata-env\Scripts\activate         # Windows
+pip install git+https://huggingface.co/yousefkotp/TATA-egyptian-arabic-asr-diarization
+```
+</details>
+
+### 3. Inference
+
+```python
+from tata import TATA
+
+model = TATA()
+text = model.transcribe("audio.wav")              # plain transcript
+segments = model.transcribe("audio.wav", diarize=True)  # speaker diarization
+for seg in segments:
+    print(f"[Speaker {seg.speaker}] {seg.start:.1f}s - {seg.end:.1f}s: {seg.text}")
+```
+
+> Requires Python 3.9+ and PyTorch < 2.4. Model weights (~130 MB) are downloaded automatically on first use.
+
+---
 
 ## Table of Contents
 - [ASR For Egyptian Dialect](#asr-for-egyptian-dialect)
@@ -51,6 +120,9 @@ This repository is the submission from the Speech Squad team for the MTC-AIC 2 c
   * [Supervisor](#supervisor)
   * [References](#references)
 
+- **Note:** This README file is covering the work done for ASR task. For the work done in Diarization please refer to [Diarization Docs](https://github.com/AbdelrhmanElnenaey/ASR_for_egyptian_dialect/blob/main/Documentation/Diarization_README.md) README file. 
+
+- **Note:** To run the diarization along with the transcriptions (reproduce the results) please refer to [Inference_README](https://github.com/AbdelrhmanElnenaey/ASR_for_egyptian_dialect/blob/main/inference/README.md) and [Inference](https://github.com/AbdelrhmanElnenaey/ASR_for_egyptian_dialect/tree/main/inference) section.
 
 ## Installation Guide
 
